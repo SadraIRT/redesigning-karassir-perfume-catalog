@@ -236,14 +236,14 @@ header nav a:first-child:after {
 .copy h1 {
   font: 400 clamp(88px, 8.95vw, 173px)/1 var(--serif);
   letter-spacing: -0.055em;
-  margin: 1.6vh 0 1.3vh;
+  margin: 1.6vh 0 calc(1.3vh - 0.25em);
   animation-delay: 0.055s;
   white-space: nowrap;
   padding-right: 0.03em;
   background: linear-gradient(170deg, #fffdf7 26%, #f8e7d6 65%, #e2c5a9);
   background-clip: text;
   color: transparent;
-  padding-bottom: 0.05em;
+  padding-bottom: 0.3em;
 }
 .copy h1.long {
   font-size: 7.85vw;
@@ -848,7 +848,7 @@ footer {
   }
   .copy h1 {
     font-size: min(16vw, 9svh);
-    margin: 8px 0 4px;
+    margin: 8px 0 calc(4px - 0.25em);
   }
   .copy h1.long {
     font-size: min(14vw, 8svh);

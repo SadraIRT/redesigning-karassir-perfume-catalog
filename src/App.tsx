@@ -13,8 +13,6 @@ import {
   Phone,
   ArrowUp,
   Snowflake,
-  VolumeX,
-  AudioLines,
 } from "lucide-react";
 import { perfumes, slides, digits, type Product } from "./catalog";
 
@@ -100,22 +98,21 @@ export default function App() {
   );
   const [gender, setGender] = useState("همه"),
     [temp, setTemp] = useState("همه"),
-    [query, setQuery] = useState(""),
-    [sound, setSound] = useState(false);
+    [query, setQuery] = useState("");
   const audio = useRef<AudioContext | null>(null),
     canvas = useRef<HTMLCanvasElement>(null),
     bottle = useRef<HTMLButtonElement>(null),
     touch = useRef(0);
   const p = slides[index];
   const modal = !!(panel || detail);
-  function spray(enabled = sound) {
+  function spray() {
     if (
       canvas.current &&
       bottle.current &&
       !matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       mist(canvas.current, bottle.current);
-    if (!enabled || !window.AudioContext) return;
+    if (!window.AudioContext) return;
     const ac = audio.current ?? (audio.current = new AudioContext());
     void ac.resume();
     const buf = ac.createBuffer(1, ac.sampleRate * 0.72, ac.sampleRate),
@@ -274,17 +271,6 @@ export default function App() {
               >
                 <Heart />
                 {favorites.length > 0 && <i />}
-              </button>
-              <button
-                className="sound"
-                aria-label={sound ? "قطع صدای اسپری" : "فعال کردن صدای اسپری"}
-                title="صدای اسپری"
-                onClick={() => {
-                  if (!sound) spray(true);
-                  setSound(!sound);
-                }}
-              >
-                {sound ? <AudioLines /> : <VolumeX />}
               </button>
             </div>
           </header>
