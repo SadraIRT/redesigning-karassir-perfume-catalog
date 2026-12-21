@@ -168,7 +168,7 @@ export const perfumes = rows.map(([name, fa, mood, family, notes], i) => ({
     : [17, 22].includes(i + 1)
       ? "مشترک"
       : "مردانه",
-  image: `/products/${i + 1}.webp`,
+  image: `${import.meta.env.BASE_URL}products/${i + 1}.webp`,
 }));
 export type Product = (typeof perfumes)[number];
 export const slides = [16, 7, 15, 24].map((id, i) => ({

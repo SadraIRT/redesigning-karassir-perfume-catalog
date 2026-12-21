@@ -243,7 +243,7 @@ export default function App() {
             <div
               key={a.id}
               className={"scene " + (i === index ? "active" : "")}
-              style={{ backgroundImage: `url(/${a.bg}.jpg)` }}
+              style={{ backgroundImage: `url(${import.meta.env.BASE_URL}${a.bg}.jpg)` }}
             />
           ))}
           <header>
