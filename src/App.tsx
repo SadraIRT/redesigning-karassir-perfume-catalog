@@ -58,8 +58,9 @@ function mist(canvas: HTMLCanvasElement, source: HTMLElement) {
     rect = canvas.getBoundingClientRect();
   const w = (canvas.width = rect.width),
     h = (canvas.height = rect.height);
-  const x = box.left - rect.left + box.width * 0.27,
-    y = box.top - rect.top + box.height * 0.12;
+  // Nozzle center in the rotated open-bottle artwork.
+  const x = box.left - rect.left + box.width * 0.375,
+    y = box.top - rect.top + box.height * 0.112;
   const particles = Array.from({ length: 740 }, () => ({
     a: Math.random() * 1.65 - 0.88,
     r: (0.12 + Math.random() ** 1.5) * Math.min(w * 0.52, 540),
@@ -295,7 +296,7 @@ export default function App() {
           >
             <img
               key={p.id}
-              src={p.image}
+              src={`${import.meta.env.BASE_URL}products/open-${p.id}.webp`}
               alt={"بسته‌بندی فرمیسک " + p.fa}
               draggable={false}
             />
